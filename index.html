@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday SealBreaker!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #4a1c40 100%);
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    /* Canvas behind everything */
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Floating Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -150px;
+      width: 60px;
+      height: 75px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      opacity: 0.85;
+      z-index: 2;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      width: 2px;
+      height: 40px;
+      background: rgba(255,255,255,0.6);
+      transform: translateX(-50%);
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 8px;
+      border-radius: 50%;
+      background: inherit;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translateY(-120vh) translateX(30px) rotate(10deg); opacity: 0; }
+    }
+
+    /* Main Content Card */
+    .container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .birthday-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.1);
+      animation: cardEntry 1.2s ease-out;
+    }
+
+    @keyframes cardEntry {
+      0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      background: linear-gradient(90deg, #fcd34d, #f472b6, #a78bfa, #fcd34d);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      margin-bottom: 5px;
+      filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.3));
+    }
+
+    .name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      text-shadow: 0 0 20px rgba(244, 114, 182, 0.5), 0 0 40px rgba(167, 139, 250, 0.3);
+      animation: namePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes namePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+      margin: 0 auto 25px;
+      border-radius: 2px;
+    }
+
+    .quote-box {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quote {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+      line-height: 1.7;
+      font-style: italic;
+      transition: opacity 0.8s ease;
+      opacity: 0;
+    }
+
+    .quote.active {
+      opacity: 1;
+    }
+
+    .quote-icon {
+      color: #fbbf24;
+      font-size: 1.5rem;
+      line-height: 0;
+      vertical-align: middle;
+      margin: 0 8px;
+    }
+
+    .hearts {
+      margin-top: 30px;
+      font-size: 1.8rem;
+      letter-spacing: 10px;
+      animation: heartsFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartsFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Confetti particles */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 5;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 { font-size: 3rem; }
+      .name { font-size: 2rem; }
+      .birthday-card { padding: 35px 25px; }
+      .quote { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworks"></canvas>
+
+  <!-- Floating Balloons -->
+  <div class="balloon" style="left: 5%; background: linear-gradient(135deg, #f472b6, #db2777); animation-duration: 12s; animation-delay: 0s;"></div>
+  <div class="balloon" style="left: 15%; background: linear-gradient(135deg, #a78bfa, #7c3aed); animation-duration: 14s; animation-delay: 3s; width: 45px; height: 55px;"></div>
+  <div class="balloon" style="left: 25%; background: linear-gradient(135deg, #60a5fa, #2563eb); animation-duration: 11s; animation-delay: 1s;"></div>
+  <div class="balloon" style="left: 40%; background: linear-gradient(135deg, #fbbf24, #d97706); animation-duration: 13s; animation-delay: 5s; width: 50px; height: 60px;"></div>
+  <div class="balloon" style="left: 55%; background: linear-gradient(135deg, #34d399, #059669); animation-duration: 15s; animation-delay: 2s;"></div>
+  <div class="balloon" style="left: 70%; background: linear-gradient(135deg, #f472b6, #db2777); animation-duration: 12s; animation-delay: 4s; width: 55px; height: 68px;"></div>
+  <div class="balloon" style="left: 80%; background: linear-gradient(135deg, #a78bfa, #7c3aed); animation-duration: 14s; animation-delay: 6s;"></div>
+  <div class="balloon" style="left: 90%; background: linear-gradient(135deg, #f87171, #dc2626); animation-duration: 11s; animation-delay: 2.5s; width: 42px; height: 52px;"></div>
+
+  <div class="container">
+    <div class="birthday-card">
+      <div class="subtitle">Celebrating You Today</div>
+      <h1>Happy Birthday</h1>
+      <div class="name">SealBreaker</div>
+      <div class="divider"></div>
+      <div class="quote-box">
+        <div class="quote active" id="quote">
+          <span class="quote-icon">&#10077;</span>
+          Wishing you a day filled with love, laughter, and all your favorite things.
+          <span class="quote-icon">&#10078;</span>
+        </div>
+      </div>
+      <div class="hearts">&#128157; &#127874; &#128156; &#127881; &#128150;</div>
+    </div>
+  </div>
+
+  <div class="hint">Tap anywhere for a surprise! &#127880;</div>
+
+  <script>
+    /* ========================
+       FIREWORKS CANVAS
+       ======================== */
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const colors = ['#f472b6', '#a78bfa', '#fbbf24', '#34d399', '#f87171', '#60a5fa', '#fcd34d', '#fb7185'];
+
+    let fireworks = [];
+    let particles = [];
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    class Firework {
+      constructor(sx, sy, tx, ty) {
+        this.x = sx;
+        this.y = sy;
+        this.sx = sx;
+        this.sy = sy;
+        this.tx = tx;
+        this.ty = ty;
+        this.distanceToTarget = Math.hypot(sx - tx, sy - ty);
+        this.distanceTraveled = 0;
+        this.coordinates = [];
+        this.coordinateCount = 3;
+        while (this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = Math.atan2(ty - sy, tx - sx);
+        this.speed = 2;
+        this.acceleration = 1.05;
+        this.brightness = random(50, 70);
+        this.targetRadius = 1;
+      }
+
+      update(index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+
+        if (this.targetRadius < 8) {
+          this.targetRadius += 0.3;
+        }
+
+        this.speed *= this.acceleration;
+
+        const vx = Math.cos(this.angle) * this.speed;
+        const vy = Math.sin(this.angle) * this.speed;
+
+        this.distanceTraveled = Math.hypot(this.sx - this.x + vx, this.sy - this.y + vy);
+
+        if (this.distanceTraveled >= this.distanceToTarget) {
+          createParticles(this.tx, this.ty);
+          fireworks.splice(index, 1);
+        } else {
+          this.x += vx;
+          this.y += vy;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsl(' + random(0, 360) + ', 100%, ' + this.brightness + '%)';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.tx, this.ty, this.targetRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.coordinates = [];
+        this.coordinateCount = 5;
+        while (this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = random(0, Math.PI * 2);
+        this.speed = random(1, 10);
+        this.friction = 0.95;
+        this.gravity = 1;
+        this.hue = random(0, 360);
+        this.brightness = random(50, 80);
+        this.alpha = 1;
+        this.decay = random(0.015, 0.03);
+      }
+
+      update(index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+        this.speed *= this.friction;
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+        this.alpha -= this.decay;
+
+        if (this.alpha <= this.decay) {
+          particles.splice(index, 1);
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+        ctx.stroke();
+      }
+    }
+
+    function createParticles(x, y) {
+      let particleCount = 40;
+      while (particleCount--) {
+        particles.push(new Particle(x, y));
+      }
+    }
+
+    function loop() {
+      requestAnimationFrame(loop);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+
+      let i = fireworks.length;
+      while (i--) {
+        fireworks[i].draw();
+        fireworks[i].update(i);
+      }
+
+      let j = particles.length;
+      while (j--) {
+        particles[j].draw();
+        particles[j].update(j);
+      }
+
+      if (Math.random() < 0.04) {
+        const startX = w / 2 + random(-w/3, w/3);
+        fireworks.push(new Firework(startX, h, random(w * 0.2, w * 0.8), random(h * 0.1, h * 0.4)));
+      }
+    }
+
+    loop();
+
+    /* Click/Tap for extra fireworks + confetti */
+    document.addEventListener('mousedown', (e) => {
+      fireworks.push(new Firework(w / 2 + random(-100, 100), h, e.clientX, e.clientY));
+      spawnConfetti(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      fireworks.push(new Firework(w / 2 + random(-100, 100), h, touch.clientX, touch.clientY));
+      spawnConfetti(touch.clientX, touch.clientY);
+    });
+
+    /* ========================
+       QUOTE ROTATOR
+       ======================== */
+    const quotes = [
+      "Wishing you a day filled with love, laughter, and all your favorite things.",
+      "You make the world a brighter place just by being in it. Happy Birthday!",
+      "Every moment with you is a gift. Today, we celebrate you!",
+      "May your year ahead be as wonderful and special as you are.",
+      "Cheers to another year of beautiful memories together!"
+    ];
+
+    const quoteEl = document.getElementById('quote');
+    let currentQuote = 0;
+
+    function rotateQuote() {
+      quoteEl.style.opacity = 0;
+      setTimeout(() => {
+        currentQuote = (currentQuote + 1) % quotes.length;
+        quoteEl.innerHTML = `<span class="quote-icon">&#10077;</span> ${quotes[currentQuote]} <span class="quote-icon">&#10078;</span>`;
+        quoteEl.style.opacity = 1;
+      }, 800);
+    }
+
+    setInterval(rotateQuote, 5000);
+
+    /* ========================
+       CONFETTI ON CLICK
+       ======================== */
+    function spawnConfetti(x, y) {
+      for (let i = 0; i < 30; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = x + 'px';
+        conf.style.top = y + 'px';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        conf.style.width = random(6, 12) + 'px';
+        conf.style.height = random(6, 12) + 'px';
+        conf.style.transform = `rotate(${random(0, 360)}deg)`;
+        conf.style.animationDuration = random(1.5, 3) + 's';
+        conf.style.animationDelay = random(0, 0.3) + 's';
+
+        // Random scatter direction
+        const destX = random(-200, 200);
+        const destY = random(-300, 100);
+        conf.style.setProperty('--tx', destX + 'px');
+        conf.style.setProperty('--ty', destY + 'px');
+
+        // We need to set custom animation using Web Animations API for directional scatter
+        const angle = random(0, Math.PI * 2);
+        const velocity = random(100, 300);
+        const dx = Math.cos(angle) * velocity;
+        const dy = Math.sin(angle) * velocity - 200;
+
+        document.body.appendChild(conf);
+
+        conf.animate([
+          { transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+          { transform: `translate(${dx}px, ${dy + 400}px) rotate(${random(360, 1080)}deg)`, opacity: 0 }
+        ], {
+          duration: random(1500, 2500),
+          easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+          fill: 'forwards'
+        }).onfinish = () => conf.remove();
+      }
+    }
+  </script>
+</body>
+</html>
+
